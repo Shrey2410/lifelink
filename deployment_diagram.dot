@@ -1,0 +1,11 @@
+digraph G { graph [rankdir=LR, bgcolor="white", pad=0.25, nodesep=0.5, ranksep=0.7, label="LifeLink — Deployment Diagram (Prototype)", labelloc=t, fontsize=20, fontname="Arial"]; node [shape=box3d, style="filled", fillcolor="#F2F6FA", color="#17365D", fontname="Arial", fontsize=10]; edge [color="#456A8A", fontname="Arial", fontsize=9, arrowsize=0.7];
+Browser [label="User Browser\nReact + Vite UI\nLeaflet map"];
+Server [label="Application Host\nNode.js HTTP API\nJWT / validation / algorithms"];
+DB [label="SQLite file\nSchema + seeded data\nAudit and inventory history"];
+OSM [label="OpenStreetMap tile service\nExternal HTTPS"];
+Twilio [label="Twilio REST API\nOptional external service"];
+Browser -> Server [label="HTTP/JSON + bearer token"];
+Server -> DB [label="Local SQL operations"];
+Browser -> OSM [label="Map tile requests"];
+Server -> Twilio [label="HTTPS SMS API\nif configured"];
+}

@@ -1,0 +1,18 @@
+digraph G { graph [rankdir=LR, bgcolor="white", pad=0.25, nodesep=0.45, ranksep=0.7, label="LifeLink — Conceptual Class Diagram", labelloc=t, fontsize=20, fontname="Arial"]; node [shape=record, style="rounded,filled", fillcolor="#F2F6FA", color="#17365D", fontname="Arial", fontsize=10]; edge [color="#456A8A", fontname="Arial", fontsize=9, arrowsize=0.7];
+User [label="{User|id: int\lemail: string\lrole: enum\l|authenticate()\l}"];
+Donor [label="{Donor|id: int\lbloodGroup: enum\llastDonationDate: date\llatitude/longitude\l|isEligible()\l}"];
+Hospital [label="{Hospital|id: int\lname: string\llatitude/longitude\l|createRequest()\l}"];
+EmergencyRequest [label="{EmergencyRequest|id: int\lbloodGroup: enum\lurgency: enum\lradiusKm: number\lstatus: string\l|findMatches()\l}"];
+EmergencyRequestAlert [label="{EmergencyRequestAlert|id: int\lrequestId: int\ldonorId: int\lstatus: string\lsentAt: datetime\l|recordOutcome()\l}"];
+DonationHistory [label="{DonationHistory|id: int\ldonorId: int\ldonationDate: date\l}"];
+BloodInventory [label="{BloodInventory|id: int\lhospitalId: int\lbloodGroup: enum\lunits: int\l|updateUnits()\l}"];
+InventoryUsageHistory [label="{InventoryUsageHistory|id: int\lhospitalId: int\lbloodGroup: enum\lusedUnits: int\ldate: date\l}"];
+User -> Donor [label="1 : 0..1"];
+User -> Hospital [label="1 : 0..1"];
+Hospital -> EmergencyRequest [label="1 : many"];
+EmergencyRequest -> EmergencyRequestAlert [label="1 : many"];
+Donor -> EmergencyRequestAlert [label="1 : many"];
+Donor -> DonationHistory [label="1 : many"];
+Hospital -> BloodInventory [label="1 : many"];
+Hospital -> InventoryUsageHistory [label="1 : many"];
+}

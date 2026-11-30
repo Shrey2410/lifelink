@@ -1,0 +1,18 @@
+digraph G { graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.5, ranksep=0.55, label="LifeLink — Emergency Matching Sequence", labelloc=t, fontsize=20, fontname="Arial"]; node [shape=box, style="rounded,filled", fillcolor="#F2F6FA", color="#17365D", fontname="Arial", fontsize=10]; edge [color="#456A8A", fontname="Arial", fontsize=9, arrowsize=0.7];
+H [label="Hospital User"] ; UI [label="React UI"] ; API [label="Node.js API"] ; DB [label="SQLite Database"] ; ALG [label="Matching Engine"] ; SMS [label="Twilio / Demo Adapter"];
+H -> UI [label="1. Submit emergency request"];
+UI -> API [label="2. POST /api/requests + token"];
+API -> API [label="3. Validate token and request fields"];
+API -> DB [label="4. Read donor and donation data"];
+DB -> API [label="5. Eligible candidate data"];
+API -> ALG [label="6. Match blood group, cooldown, distance"];
+ALG -> API [label="7. Ranked matches"];
+API -> DB [label="8. Persist emergency request"];
+API -> UI [label="9. Request ID + match list"];
+H -> UI [label="10. Select/trigger alerts"];
+UI -> API [label="11. POST alerts endpoint"];
+API -> SMS [label="12. Send SMS or mark simulated"];
+SMS -> API [label="13. Per-recipient outcome"];
+API -> DB [label="14. Persist alert audit"];
+API -> UI [label="15. Alert results"];
+}
