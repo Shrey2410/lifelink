@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+/* Colour tokens: use them in JSX as bg-ink, text-blood, border-line, etc. */
+@theme {
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --color-ink: #14213d;
+  --color-paper: #f6f7f9;
+  --color-blood: #c1121f;
+  --color-blood-dark: #9d0e19;
+  --color-ok: #2a7f62;
+  --color-warn: #a35f00;
+  --color-muted: #5b6577;
+  --color-line: #dde1e8;
+}
+
+html, body, #root { height: 100%; }
+body { margin: 0; font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); }
+
+/* Keyboard focus must always be visible */
+:focus-visible { outline: 3px solid var(--color-blood); outline-offset: 2px; }
+
+/* Map pins (Leaflet divIcons need plain CSS) */
+.pin { display:flex; align-items:center; justify-content:center; border-radius:9999px;
+  font-weight:700; color:#fff; border:2px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.35); }
+.pin-donor { background: var(--color-ok); width:28px; height:28px; font-size:13px; }
+.pin-hospital { background: var(--color-blood); width:36px; height:36px; font-size:16px; }
